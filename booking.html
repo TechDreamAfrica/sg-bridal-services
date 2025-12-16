@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book Wedding Services - Simple & Glorious Bridal Services - Professional Wedding Planning in Ghana">
+    <title>Book Our Services | Simple & Glorious Bridal Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Simple & Glorious</h1>
+                <p class="tagline-small">Bridal Services</p>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="booking.html" class="nav-link active">Book Now</a></li>
+                <li><a href="budget.html" class="nav-link">Budget Plan</a></li>
+                <li><a href="terms.html" class="nav-link">Terms</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Book Our Wedding Services</h1>
+            <p>Start planning your perfect wedding day with us</p>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-form-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Service Booking Form</h2>
+                <div class="title-underline"></div>
+                <p class="section-subtitle">Tell us about your dream wedding and we'll make it happen</p>
+            </div>
+            
+            <div class="booking-form-wrapper">
+                <form class="booking-form" id="bookingForm">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="brideName">Bride's Full Name *</label>
+                                <input type="text" id="brideName" name="brideName" required placeholder="Enter bride's full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="groomName">Groom's Full Name *</label>
+                                <input type="text" id="groomName" name="groomName" required placeholder="Enter groom's full name">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+233 XX XXX XXXX">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" name="address" placeholder="Your address (optional)">
+                        </div>
+                    </div>
+
+                    <!-- Wedding Details -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Wedding Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="weddingDate">Preferred Wedding Date *</label>
+                                <input type="date" id="weddingDate" name="weddingDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="alternateDate">Alternate Date</label>
+                                <input type="date" id="alternateDate" name="alternateDate">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="weddingTime">Preferred Time *</label>
+                                <select id="weddingTime" name="weddingTime" required>
+                                    <option value="">Select time</option>
+                                    <option value="morning">Morning (8:00 AM - 12:00 PM)</option>
+                                    <option value="afternoon">Afternoon (12:00 PM - 5:00 PM)</option>
+                                    <option value="evening">Evening (5:00 PM - 10:00 PM)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="guestCount">Expected Number of Guests *</label>
+                                <select id="guestCount" name="guestCount" required>
+                                    <option value="">Select guest count</option>
+                                    <option value="50-100">50-100 guests</option>
+                                    <option value="100-150">100-150 guests</option>
+                                    <option value="150-200">150-200 guests</option>
+                                    <option value="200+">200+ guests</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="venue">Preferred Venue</label>
+                                <input type="text" id="venue" name="venue" placeholder="Do you have a venue in mind? (optional)">
+                            </div>
+                            <div class="form-group">
+                                <label for="budget">Estimated Budget *</label>
+                                <select id="budget" name="budget" required>
+                                    <option value="">Select budget range</option>
+                                    <option value="under-15k">Under 15,000 GHC</option>
+                                    <option value="15k-25k">15,000 - 25,000 GHC</option>
+                                    <option value="25k-35k">25,000 - 35,000 GHC</option>
+                                    <option value="over-35k">Over 35,000 GHC</option>
+                                    <option value="flexible">Flexible/Custom</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Selection -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Services Required *</h3>
+                        <p class="form-section-subtitle">Select all services you're interested in:</p>
+                        <div class="service-selection">
+                            <div class="service-category">
+                                <h4>Planning & Coordination</h4>
+                                <div class="checkbox-grid">
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="full-planning">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Full Wedding Planning</strong>
+                                            <span>Complete planning from start to finish</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="day-coordination">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Day-of Coordination</strong>
+                                            <span>Event management on your wedding day</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="partial-planning">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Partial Planning</strong>
+                                            <span>Assistance with specific aspects</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="service-category">
+                                <h4>Photography & Videography</h4>
+                                <div class="checkbox-grid">
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="photography">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Wedding Photography</strong>
+                                            <span>Professional wedding photos</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="videography">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Wedding Videography</strong>
+                                            <span>Cinematic wedding video</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="pre-wedding-shoot">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Pre-Wedding Shoot</strong>
+                                            <span>Engagement photo session</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="service-category">
+                                <h4>Catering & Refreshments</h4>
+                                <div class="checkbox-grid">
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="catering">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Wedding Catering</strong>
+                                            <span>Food service for your guests</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="bar-service">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Bar Service</strong>
+                                            <span>Beverage service and bartending</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="service-category">
+                                <h4>Beauty & Styling</h4>
+                                <div class="checkbox-grid">
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="makeup-hair">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Makeup & Hair</strong>
+                                            <span>Bridal beauty services</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="bridal-styling">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Bridal Styling</strong>
+                                            <span>Complete bridal look coordination</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="service-category">
+                                <h4>Decoration & Design</h4>
+                                <div class="checkbox-grid">
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="decoration">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Wedding Decoration</strong>
+                                            <span>Venue decoration and setup</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="flowers">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Floral Arrangements</strong>
+                                            <span>Bridal bouquet and centerpieces</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="service-category">
+                                <h4>Additional Services</h4>
+                                <div class="checkbox-grid">
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="counseling">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Pre-marital Counseling</strong>
+                                            <span>Spiritual guidance and preparation</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="car-rental">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Car Rental</strong>
+                                            <span>Bridal car and convoy service</span>
+                                        </div>
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" name="services" value="graphic-design">
+                                        <span class="checkmark"></span>
+                                        <div class="service-info">
+                                            <strong>Graphic Design</strong>
+                                            <span>Invitations and programs</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Special Requirements -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Additional Information</h3>
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests or Requirements</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Tell us about any special requirements, dietary restrictions, cultural traditions, or specific requests..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="weddingVision">Wedding Vision & Theme</label>
+                            <textarea id="weddingVision" name="weddingVision" rows="4" placeholder="Describe your dream wedding vision, preferred colors, theme, style, or inspiration..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="hearAboutUs">How did you hear about us?</label>
+                                <select id="hearAboutUs" name="hearAboutUs">
+                                    <option value="">Select an option</option>
+                                    <option value="google-search">Google Search</option>
+                                    <option value="social-media">Social Media</option>
+                                    <option value="friend-family">Friend/Family Referral</option>
+                                    <option value="previous-client">Previous Client</option>
+                                    <option value="wedding-vendor">Other Wedding Vendor</option>
+                                    <option value="online-directory">Online Directory</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="consultationPreference">Preferred Consultation Method</label>
+                                <select id="consultationPreference" name="consultationPreference">
+                                    <option value="">Select preference</option>
+                                    <option value="in-person">In-Person Meeting</option>
+                                    <option value="video-call">Video Call</option>
+                                    <option value="phone-call">Phone Call</option>
+                                    <option value="email">Email Communication</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agreement -->
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label class="checkbox-item agreement-checkbox">
+                                <input type="checkbox" id="agreement" name="agreement" required>
+                                <span>I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a></span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span>I'd like to receive wedding planning tips and updates via email</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">Submit Booking Request</button>
+                        <p class="form-note">We'll contact you within 24 hours to discuss your requirements and provide a detailed quote.</p>
+                    </div>
+                    
+                    <div class="form-message" id="bookingFormMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Overview -->
+    <section class="service-overview">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Happens Next?</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14,2 14,8 20,8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10,9 9,9 8,9"></polyline>
+                        </svg>
+                    </div>
+                    <h3>1. Review Your Request</h3>
+                    <p>We'll carefully review your booking form and requirements</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </div>
+                    <h3>2. Initial Consultation</h3>
+                    <p>We'll contact you to discuss your vision and provide a quote</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <h3>3. Start Planning</h3>
+                    <p>Once confirmed, we begin planning your perfect wedding day</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Simple & Glorious Bridal Services</h3>
+                    <p>Creating beautiful, affordable, faith-centered wedding experiences.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                        <li><a href="budget.html">Budget Plan</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Simple & Glorious Bridal Services. All rights reserved.</p>
+                <p>Made with ❤️ for couples beginning their journey together</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
