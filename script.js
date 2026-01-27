@@ -198,72 +198,72 @@ backToTopBtn.addEventListener('click', () => {
 // CONTACT FORM VALIDATION & SUBMISSION
 // ==========================================
 
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    // Get form values
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const message = document.getElementById('message').value.trim();
-    const formMessage = document.getElementById('formMessage');
-    
-    // Validation
-    let errors = [];
-    
-    // Name validation
-    if (name.length < 2) {
-        errors.push('Please enter a valid name');
-    }
-    
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-        errors.push('Please enter a valid email address');
-    }
-    
-    // Phone validation (basic)
-    const phoneRegex = /^[\d\s\+\-\(\)]{10,}$/;
-    if (!phoneRegex.test(phone)) {
-        errors.push('Please enter a valid phone number');
-    }
-    
-    // Message validation
-    if (message.length < 10) {
-        errors.push('Please enter a message with at least 10 characters');
-    }
-    
-    // Display errors or success
-    if (errors.length > 0) {
-        formMessage.className = 'form-message error';
-        formMessage.innerHTML = errors.join('<br>');
-        formMessage.style.display = 'block';
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
         
-        // Hide message after 5 seconds
-        setTimeout(() => {
-            formMessage.style.display = 'none';
-        }, 5000);
-    } else {
-        // Success
-        formMessage.className = 'form-message success';
-        formMessage.innerHTML = `
-            <strong>Thank you for contacting us!</strong><br>
-            We've received your message and will get back to you within 24 hours.
-        `;
-        formMessage.style.display = 'block';
+        // Get form data
+        const formData = new FormData(contactForm);
+        const data = {};
         
-        // Reset form
-        contactForm.reset();
+        // Convert FormData to object, handling multiple checkbox values
+        for (let [key, value] of formData.entries()) {
+            if (key === 'services') {
+                // Handle services as array
+                if (!data.services) data.services = [];
+                data.services.push(value);
+            } else if (data[key]) {
+                // Handle other multiple values
+                if (Array.isArray(data[key])) {
+                    data[key].push(value);
+                } else {
+                    data[key] = [data[key], value];
+                }
+            } else {
+                data[key] = value;
+            }
+        }
         
-        // Hide success message after 8 seconds
-        setTimeout(() => {
-            formMessage.style.display = 'none';
-        }, 8000);
+        // Get form values for validation
+        const name = data.name ? data.name.trim() : '';
+        const email = data.email ? data.email.trim() : '';
+        const phone = data.phone ? data.phone.trim() : '';
+        const message = data.message ? data.message.trim() : '';
         
-        // Log form data (in production, this would be sent to a server)
-        console.log('Form submitted:', { name, email, phone, message });
-    }
-});
+        // Validation
+        let errors = [];
+        
+        // Name validation
+        if (name.length < 2) {
+            errors.push('Please enter a valid name');
+        }
+        
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            errors.push('Please enter a valid email address');
+        }
+        
+        // Phone validation (basic)
+        const phoneRegex = /^[\d\s\+\-\(\)]{10,}$/;
+        if (!phoneRegex.test(phone)) {
+            errors.push('Please enter a valid phone number');
+        }
+        
+        // Message validation
+        if (message.length < 10) {
+            errors.push('Please enter a message with at least 10 characters');
+        }
+        
+        // Display errors or submit to Firebase
+        if (errors.length > 0) {
+            showFormMessage('contactForm', errors.join('<br>'), 'error');
+        } else {
+            // Submit to Firebase
+            await submitContactForm(data);
+        }
+    });
+}
 
 // ==========================================
 // REAL-TIME FORM VALIDATION (OPTIONAL)
@@ -623,18 +623,22 @@ function showFormMessage(formType, message, type) {
     const formMessage = document.getElementById(messageElementId);
     
     if (formMessage) {
-        formMessage.textContent = message;
+        formMessage.innerHTML = message;
         formMessage.className = `form-message ${type}`;
         formMessage.style.display = 'block';
         
         // Scroll to message
         formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         
-        // Hide after 8 seconds for success messages
+        // Hide after delay
         if (type === 'success') {
             setTimeout(() => {
                 formMessage.style.display = 'none';
             }, 8000);
+        } else if (type === 'error') {
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
         }
     }
 }

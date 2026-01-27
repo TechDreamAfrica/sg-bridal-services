@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | Simple & Glorious Bridal Services</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            width: 260px;
+            background: var(--text-dark);
+            color: var(--white);
+            padding: var(--spacing-md);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .admin-logo {
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .admin-logo h2 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .admin-logo p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin: 0;
+        }
+        
+        .admin-nav {
+            list-style: none;
+        }
+        
+        .admin-nav li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: rgba(255,255,255,0.8);
+            transition: var(--transition);
+        }
+        
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .admin-nav svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .admin-nav .badge {
+            background: var(--accent-color);
+            color: var(--text-dark);
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+        
+        .logout-btn {
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logout-btn a {
+            color: #ff6b6b;
+        }
+        
+        .logout-btn a:hover {
+            background: #ff6b6b;
+            color: var(--white);
+        }
+        
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: 260px;
+            background: var(--off-white);
+        }
+        
+        .admin-header {
+            background: var(--white);
+            padding: var(--spacing-md) var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .admin-header h1 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin: 0;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .admin-user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-user-avatar svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--primary-color);
+        }
+        
+        .admin-user-info span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .admin-content {
+            padding: var(--spacing-lg);
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: var(--spacing-md);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .stat-card.unread h3 {
+            color: #e74c3c;
+        }
+        
+        /* Data Tables */
+        .data-section {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: var(--spacing-lg);
+            overflow: hidden;
+        }
+        
+        .data-section-header {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .data-section-header h2 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin: 0;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .data-table th {
+            background: var(--off-white);
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .data-table tr:hover {
+            background: var(--off-white);
+        }
+        
+        .data-table tr.unread {
+            background: #fff9e6;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-new, .status-pending {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-contacted {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-confirmed {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .status-completed {
+            background: #e0f2f1;
+            color: #00897b;
+        }
+        
+        .status-cancelled {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-right: 0.25rem;
+            transition: var(--transition);
+        }
+        
+        .action-btn.view {
+            background: var(--secondary-color);
+            color: var(--text-dark);
+        }
+        
+        .action-btn.view:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .action-btn.mark-read {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .action-btn.delete {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .action-btn.delete:hover {
+            background: #d32f2f;
+            color: var(--white);
+        }
+        
+        .btn-danger {
+            background: #d32f2f;
+            color: var(--white);
+            border-color: #d32f2f;
+        }
+        
+        .btn-danger:hover {
+            background: #b71c1c;
+            border-color: #b71c1c;
+        }
+        
+        .confirm-delete {
+            background: #fff5f5;
+            border: 1px solid #ffcdd2;
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            text-align: center;
+        }
+        
+        .confirm-delete p {
+            color: #c62828;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .confirm-delete .btn-group {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-light);
+        }
+        
+        .empty-state svg {
+            width: 60px;
+            height: 60px;
+            stroke: var(--border-color);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: var(--white);
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: var(--text-dark);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .modal-body {
+            padding: var(--spacing-md);
+        }
+        
+        .detail-row {
+            display: flex;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            width: 140px;
+            font-weight: 600;
+            color: var(--text-dark);
+            flex-shrink: 0;
+        }
+        
+        .detail-value {
+            color: var(--text-color);
+            flex: 1;
+        }
+        
+        .modal-footer {
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .modal-footer select {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: var(--spacing-xl);
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--spacing-md);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .admin-main {
+                margin-left: 0;
+            }
+            
+            .data-table {
+                font-size: 0.85rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+        
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        
+        .tab-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .tab-btn:hover:not(.active) {
+            border-color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <h2>S&G Bridal</h2>
+                <p>Admin Dashboard</p>
+            </div>
+            
+            <ul class="admin-nav">
+                <li>
+                    <a href="#" class="active" data-tab="dashboard">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="bookings">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Booking Requests
+                        <span class="badge" id="bookingsBadge">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="contacts">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        Contact Messages
+                        <span class="badge" id="contactsBadge">0</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="logout-btn">
+                <a href="#" id="logoutBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="admin-user">
+                    <div class="admin-user-info">
+                        <span id="userEmail">Loading...</span>
+                    </div>
+                    <div class="admin-user-avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="admin-content">
+                <!-- Dashboard Tab -->
+                <div class="tab-content active" id="dashboard-tab">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                        <div class="stat-card unread">
+                            <h3 id="pendingBookings">0</h3>
+                            <p>Pending Bookings</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalContacts">0</h3>
+                            <p>Contact Messages</p>
+                        </div>
+                        <div class="stat-card unread">
+                            <h3 id="unreadContacts">0</h3>
+                            <p>Unread Messages</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Bookings -->
+                    <div class="data-section">
+                        <div class="data-section-header">
+                            <h2>Recent Booking Requests</h2>
+                        </div>
+                        <div id="recentBookingsTable">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                <p>Loading data...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Contacts -->
+                    <div class="data-section">
+                        <div class="data-section-header">
+                            <h2>Recent Contact Messages</h2>
+                        </div>
+                        <div id="recentContactsTable">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                <p>Loading data...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bookings Tab -->
+                <div class="tab-content" id="bookings-tab">
+                    <div class="data-section">
+                        <div class="data-section-header">
+                            <h2>All Booking Requests</h2>
+                        </div>
+                        <div id="allBookingsTable">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                <p>Loading data...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contacts Tab -->
+                <div class="tab-content" id="contacts-tab">
+                    <div class="data-section">
+                        <div class="data-section-header">
+                            <h2>All Contact Messages</h2>
+                        </div>
+                        <div id="allContactsTable">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                <p>Loading data...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <!-- Dynamic buttons -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script>
+        let currentUser = null;
+        let bookingsData = [];
+        let contactsData = [];
+        
+        // Auth State Check
+        firebase.auth().onAuthStateChanged(async (user) => {
+            if (user) {
+                const isAdmin = await window.FirebaseAuth.checkAdminRole(user.uid);
+                if (isAdmin) {
+                    currentUser = user;
+                    document.getElementById('userEmail').textContent = user.email;
+                    loadDashboardData();
+                } else {
+                    window.location.href = 'admin-login.html';
+                }
+            } else {
+                window.location.href = 'admin-login.html';
+            }
+        });
+        
+        // Tab Navigation
+        document.querySelectorAll('.admin-nav a[data-tab]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tab = link.dataset.tab;
+                
+                // Update active nav
+                document.querySelectorAll('.admin-nav a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Update tab content
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.getElementById(tab + '-tab').classList.add('active');
+                
+                // Update title
+                const titles = {
+                    dashboard: 'Dashboard',
+                    bookings: 'Booking Requests',
+                    contacts: 'Contact Messages'
+                };
+                document.getElementById('pageTitle').textContent = titles[tab];
+            });
+        });
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            await window.FirebaseAuth.signOut();
+            window.location.href = 'admin-login.html';
+        });
+        
+        // Load Dashboard Data
+        async function loadDashboardData() {
+            try {
+                // Load bookings
+                const bookingsResult = await window.FirebaseService.getBookingRequests();
+                if (bookingsResult.success) {
+                    bookingsData = bookingsResult.data;
+                    updateBookingsDisplay();
+                }
+                
+                // Load contacts
+                const contactsResult = await window.FirebaseService.getContactSubmissions();
+                if (contactsResult.success) {
+                    contactsData = contactsResult.data;
+                    updateContactsDisplay();
+                }
+                
+                // Update stats
+                updateStats();
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }
+        
+        // Update Stats
+        function updateStats() {
+            document.getElementById('totalBookings').textContent = bookingsData.length;
+            document.getElementById('pendingBookings').textContent = bookingsData.filter(b => b.status === 'pending').length;
+            document.getElementById('totalContacts').textContent = contactsData.length;
+            document.getElementById('unreadContacts').textContent = contactsData.filter(c => !c.read).length;
+            
+            // Update badges
+            document.getElementById('bookingsBadge').textContent = bookingsData.filter(b => b.status === 'pending').length;
+            document.getElementById('contactsBadge').textContent = contactsData.filter(c => !c.read).length;
+        }
+        
+        // Update Bookings Display
+        function updateBookingsDisplay() {
+            const recentHtml = generateBookingsTable(bookingsData.slice(0, 5));
+            const allHtml = generateBookingsTable(bookingsData);
+            
+            document.getElementById('recentBookingsTable').innerHTML = recentHtml;
+            document.getElementById('allBookingsTable').innerHTML = allHtml;
+        }
+        
+        // Generate Bookings Table
+        function generateBookingsTable(data) {
+            if (data.length === 0) {
+                return `
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <p>No booking requests yet</p>
+                    </div>
+                `;
+            }
+            
+            let html = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Couple</th>
+                            <th>Wedding Date</th>
+                            <th>Budget</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            data.forEach(booking => {
+                const date = booking.timestamp ? new Date(booking.timestamp.seconds * 1000).toLocaleDateString() : 'N/A';
+                const rowClass = !booking.read ? 'unread' : '';
+                
+                html += `
+                    <tr class="${rowClass}">
+                        <td>${date}</td>
+                        <td>${booking.brideName || ''} & ${booking.groomName || ''}</td>
+                        <td>${booking.weddingDate || 'N/A'}</td>
+                        <td>${booking.budget || 'N/A'}</td>
+                        <td><span class="status-badge status-${booking.status}">${booking.status}</span></td>
+                        <td>
+                            <button class="action-btn view" onclick="viewBooking('${booking.id}')">View</button>
+                            <button class="action-btn delete" onclick="confirmDeleteBooking('${booking.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            return html;
+        }
+        
+        // Update Contacts Display
+        function updateContactsDisplay() {
+            const recentHtml = generateContactsTable(contactsData.slice(0, 5));
+            const allHtml = generateContactsTable(contactsData);
+            
+            document.getElementById('recentContactsTable').innerHTML = recentHtml;
+            document.getElementById('allContactsTable').innerHTML = allHtml;
+        }
+        
+        // Generate Contacts Table
+        function generateContactsTable(data) {
+            if (data.length === 0) {
+                return `
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <p>No contact messages yet</p>
+                    </div>
+                `;
+            }
+            
+            let html = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            data.forEach(contact => {
+                const date = contact.timestamp ? new Date(contact.timestamp.seconds * 1000).toLocaleDateString() : 'N/A';
+                const rowClass = !contact.read ? 'unread' : '';
+                const message = contact.message ? contact.message.substring(0, 50) + '...' : 'N/A';
+                
+                html += `
+                    <tr class="${rowClass}">
+                        <td>${date}</td>
+                        <td>${contact.name || 'N/A'}</td>
+                        <td>${contact.email || 'N/A'}</td>
+                        <td>${message}</td>
+                        <td><span class="status-badge status-${contact.status}">${contact.status}</span></td>
+                        <td>
+                            <button class="action-btn view" onclick="viewContact('${contact.id}')">View</button>
+                            <button class="action-btn delete" onclick="confirmDeleteContact('${contact.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            return html;
+        }
+        
+        // View Booking Details
+        function viewBooking(id) {
+            const booking = bookingsData.find(b => b.id === id);
+            if (!booking) return;
+            
+            document.getElementById('modalTitle').textContent = 'Booking Request Details';
+            
+            const date = booking.timestamp ? new Date(booking.timestamp.seconds * 1000).toLocaleString() : 'N/A';
+            const services = Array.isArray(booking.services) ? booking.services.join(', ') : booking.services || 'None selected';
+            
+            document.getElementById('modalBody').innerHTML = `
+                <div class="detail-row"><span class="detail-label">Submitted:</span><span class="detail-value">${date}</span></div>
+                <div class="detail-row"><span class="detail-label">Bride:</span><span class="detail-value">${booking.brideName || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Groom:</span><span class="detail-value">${booking.groomName || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Email:</span><span class="detail-value">${booking.email || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Phone:</span><span class="detail-value">${booking.phone || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Address:</span><span class="detail-value">${booking.address || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Wedding Date:</span><span class="detail-value">${booking.weddingDate || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Alternate Date:</span><span class="detail-value">${booking.alternateDate || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Time:</span><span class="detail-value">${booking.weddingTime || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Guests:</span><span class="detail-value">${booking.guestCount || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Venue:</span><span class="detail-value">${booking.venue || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Budget:</span><span class="detail-value">${booking.budget || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Services:</span><span class="detail-value">${services}</span></div>
+                <div class="detail-row"><span class="detail-label">Special Requests:</span><span class="detail-value">${booking.specialRequests || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Wedding Vision:</span><span class="detail-value">${booking.weddingVision || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">How Found Us:</span><span class="detail-value">${booking.hearAboutUs || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Consultation:</span><span class="detail-value">${booking.consultationPreference || 'N/A'}</span></div>
+            `;
+            
+            document.getElementById('modalFooter').innerHTML = `
+                <select id="statusSelect">
+                    <option value="pending" ${booking.status === 'pending' ? 'selected' : ''}>Pending</option>
+                    <option value="contacted" ${booking.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+                    <option value="confirmed" ${booking.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                    <option value="completed" ${booking.status === 'completed' ? 'selected' : ''}>Completed</option>
+                    <option value="cancelled" ${booking.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                </select>
+                <button class="btn btn-primary" onclick="updateBookingStatus('${id}')">Update Status</button>
+                ${!booking.read ? `<button class="action-btn mark-read" onclick="markBookingRead('${id}')">Mark as Read</button>` : ''}
+                <button class="btn btn-danger" onclick="confirmDeleteBooking('${id}')">Delete</button>
+            `;
+            
+            document.getElementById('detailModal').classList.add('active');
+        }
+        
+        // View Contact Details
+        function viewContact(id) {
+            const contact = contactsData.find(c => c.id === id);
+            if (!contact) return;
+            
+            document.getElementById('modalTitle').textContent = 'Contact Message Details';
+            
+            const date = contact.timestamp ? new Date(contact.timestamp.seconds * 1000).toLocaleString() : 'N/A';
+            const services = Array.isArray(contact.services) ? contact.services.join(', ') : contact.services || 'None selected';
+            
+            document.getElementById('modalBody').innerHTML = `
+                <div class="detail-row"><span class="detail-label">Submitted:</span><span class="detail-value">${date}</span></div>
+                <div class="detail-row"><span class="detail-label">Name:</span><span class="detail-value">${contact.name || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Email:</span><span class="detail-value">${contact.email || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Phone:</span><span class="detail-value">${contact.phone || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Wedding Date:</span><span class="detail-value">${contact.weddingDate || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Budget:</span><span class="detail-value">${contact.budget || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Services:</span><span class="detail-value">${services}</span></div>
+                <div class="detail-row"><span class="detail-label">Message:</span><span class="detail-value">${contact.message || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Newsletter:</span><span class="detail-value">${contact.newsletter ? 'Yes' : 'No'}</span></div>
+            `;
+            
+            document.getElementById('modalFooter').innerHTML = `
+                <select id="statusSelect">
+                    <option value="new" ${contact.status === 'new' ? 'selected' : ''}>New</option>
+                    <option value="contacted" ${contact.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+                    <option value="completed" ${contact.status === 'completed' ? 'selected' : ''}>Completed</option>
+                </select>
+                <button class="btn btn-primary" onclick="updateContactStatus('${id}')">Update Status</button>
+                ${!contact.read ? `<button class="action-btn mark-read" onclick="markContactRead('${id}')">Mark as Read</button>` : ''}
+                <button class="btn btn-danger" onclick="confirmDeleteContact('${id}')">Delete</button>
+            `;
+            
+            document.getElementById('detailModal').classList.add('active');
+        }
+        
+        // Close Modal
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+        
+        // Update Booking Status
+        async function updateBookingStatus(id) {
+            const status = document.getElementById('statusSelect').value;
+            const result = await window.FirebaseService.updateStatus('booking-requests', id, status);
+            if (result.success) {
+                closeModal();
+                loadDashboardData();
+            }
+        }
+        
+        // Update Contact Status
+        async function updateContactStatus(id) {
+            const status = document.getElementById('statusSelect').value;
+            const result = await window.FirebaseService.updateStatus('contact-submissions', id, status);
+            if (result.success) {
+                closeModal();
+                loadDashboardData();
+            }
+        }
+        
+        // Mark Booking as Read
+        async function markBookingRead(id) {
+            const result = await window.FirebaseService.markAsRead('booking-requests', id);
+            if (result.success) {
+                closeModal();
+                loadDashboardData();
+            }
+        }
+        
+        // Mark Contact as Read
+        async function markContactRead(id) {
+            const result = await window.FirebaseService.markAsRead('contact-submissions', id);
+            if (result.success) {
+                closeModal();
+                loadDashboardData();
+            }
+        }
+        
+        // Confirm Delete Booking
+        function confirmDeleteBooking(id) {
+            const booking = bookingsData.find(b => b.id === id);
+            if (!booking) return;
+            
+            document.getElementById('modalTitle').textContent = 'Delete Booking Request';
+            document.getElementById('modalBody').innerHTML = `
+                <div class="confirm-delete">
+                    <p><strong>Are you sure you want to delete this booking?</strong></p>
+                    <p>Booking for: ${booking.brideName || ''} & ${booking.groomName || ''}</p>
+                    <p>Wedding Date: ${booking.weddingDate || 'N/A'}</p>
+                    <p style="color: #666; font-size: 0.9rem;">This action cannot be undone.</p>
+                </div>
+            `;
+            document.getElementById('modalFooter').innerHTML = `
+                <button class="btn btn-secondary" onclick="closeModal()" style="background: var(--border-color); color: var(--text-dark);">Cancel</button>
+                <button class="btn btn-danger" onclick="deleteBooking('${id}')">Yes, Delete</button>
+            `;
+            document.getElementById('detailModal').classList.add('active');
+        }
+        
+        // Confirm Delete Contact
+        function confirmDeleteContact(id) {
+            const contact = contactsData.find(c => c.id === id);
+            if (!contact) return;
+            
+            document.getElementById('modalTitle').textContent = 'Delete Contact Message';
+            document.getElementById('modalBody').innerHTML = `
+                <div class="confirm-delete">
+                    <p><strong>Are you sure you want to delete this message?</strong></p>
+                    <p>From: ${contact.name || 'N/A'}</p>
+                    <p>Email: ${contact.email || 'N/A'}</p>
+                    <p style="color: #666; font-size: 0.9rem;">This action cannot be undone.</p>
+                </div>
+            `;
+            document.getElementById('modalFooter').innerHTML = `
+                <button class="btn btn-secondary" onclick="closeModal()" style="background: var(--border-color); color: var(--text-dark);">Cancel</button>
+                <button class="btn btn-danger" onclick="deleteContact('${id}')">Yes, Delete</button>
+            `;
+            document.getElementById('detailModal').classList.add('active');
+        }
+        
+        // Delete Booking
+        async function deleteBooking(id) {
+            const result = await window.FirebaseService.deleteDocument('booking-requests', id);
+            if (result.success) {
+                closeModal();
+                loadDashboardData();
+            } else {
+                alert('Error deleting booking: ' + result.error);
+            }
+        }
+        
+        // Delete Contact
+        async function deleteContact(id) {
+            const result = await window.FirebaseService.deleteDocument('contact-submissions', id);
+            if (result.success) {
+                closeModal();
+                loadDashboardData();
+            } else {
+                alert('Error deleting contact: ' + result.error);
+            }
+        }
+        
+        // Close modal on outside click
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

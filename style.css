@@ -302,12 +302,19 @@ a {
 .hero {
     height: 100vh;
     min-height: 600px;
-    background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+    background-color: var(--primary-color);
     background-image: 
-        linear-gradient(rgba(212, 165, 116, 0.85), rgba(232, 180, 184, 0.85)),
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        linear-gradient(
+            135deg,
+            rgba(212, 165, 116, 0.85) 0%,
+            rgba(232, 180, 184, 0.75) 50%,
+            rgba(245, 230, 211, 0.7) 100%
+        ),
+        url('images/hero-bg.jpg');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     display: flex;
     align-items: center;
     justify-content: center;

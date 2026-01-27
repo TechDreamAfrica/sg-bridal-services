@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Login | Simple & Glorious Bridal Services</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            padding: var(--spacing-md);
+        }
+        
+        .admin-login-box {
+            background: var(--white);
+            padding: var(--spacing-xl);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .admin-login-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .admin-login-header h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .admin-login-header p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .admin-login-form .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .admin-login-form label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        .admin-login-form input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .admin-login-form input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .admin-login-form .btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .admin-login-form .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .login-error {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c00;
+            padding: var(--spacing-sm);
+            border-radius: 8px;
+            margin-bottom: var(--spacing-md);
+            display: none;
+        }
+        
+        .login-error.show {
+            display: block;
+        }
+        
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: var(--spacing-md);
+            color: var(--text-light);
+        }
+        
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .admin-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-md);
+        }
+        
+        .admin-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-container">
+        <div class="admin-login-box">
+            <div class="admin-login-header">
+                <div class="admin-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h1>Admin Login</h1>
+                <p>Simple & Glorious Bridal Services</p>
+            </div>
+            
+            <div class="login-error" id="loginError"></div>
+            
+            <form class="admin-login-form" id="adminLoginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="admin@sgbridal.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    Sign In
+                </button>
+            </form>
+            
+            <a href="index.html" class="back-link">← Back to Website</a>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script>
+        // Check if already logged in
+        firebase.auth().onAuthStateChanged(async (user) => {
+            if (user) {
+                // Check if user has admin role
+                const isAdmin = await window.FirebaseAuth.checkAdminRole(user.uid);
+                if (isAdmin) {
+                    window.location.href = 'admin-dashboard.html';
+                }
+            }
+        });
+
+        // Login Form Handler
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorDiv = document.getElementById('loginError');
+            
+            // Reset error
+            errorDiv.classList.remove('show');
+            errorDiv.textContent = '';
+            
+            // Disable button
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+            
+            try {
+                const result = await window.FirebaseAuth.signIn(email, password);
+                
+                if (result.success) {
+                    // Check admin role
+                    const isAdmin = await window.FirebaseAuth.checkAdminRole(result.user.uid);
+                    
+                    if (isAdmin) {
+                        window.location.href = 'admin-dashboard.html';
+                    } else {
+                        // Not an admin, sign out and show error
+                        await window.FirebaseAuth.signOut();
+                        errorDiv.textContent = 'Access denied. You do not have admin privileges.';
+                        errorDiv.classList.add('show');
+                    }
+                } else {
+                    errorDiv.textContent = result.error || 'Invalid email or password.';
+                    errorDiv.classList.add('show');
+                }
+            } catch (error) {
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.classList.add('show');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In';
+            }
+        });
+    </script>
+</body>
+</html>
